@@ -734,7 +734,9 @@ class CurriculumPageState extends State<CurriculumPage>
     var child = buildHeader(
       calendarController,
       viewHeader,
-      calendar,
+      // SfCalendar still reads its theme from package:flutter/material.dart.
+      // ignore: deprecated_member_use
+      MaterialUiCompatibilityBridge(child: calendar),
     );
     final isGif =
         configs.calendarBackgroundImage.tryGet()?.endsWith(".gif") ?? false;
